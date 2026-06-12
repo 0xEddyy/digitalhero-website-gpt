@@ -1,0 +1,1010 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav';
+import FAQAccordion from '../components/FAQAccordion';
+import type { FAQItem } from '../components/FAQAccordion';
+
+const WA_MAIN  = 'https://wa.me/60123456789?text=Hello%20Digital%20Hero.%20I%20would%20like%20to%20learn%20more%20about%20the%20RM2%2C000%20Managed%20Website%20System.%20My%20business%20is%20__________.';
+const WA_DRAFT = 'https://wa.me/60123456789?text=Hello%20Digital%20Hero.%20I%20would%20like%20to%20start%20my%20homepage%20draft.';
+
+const faqs: FAQItem[] = [
+  {
+    question: 'Do I need to prepare the website copy myself?',
+    answer: 'No. You complete our guided business questionnaire and provide the essential facts about your business. Digital Hero prepares the initial website copy for your review. You remain responsible for checking and approving the factual, professional and regulatory accuracy of the final content.',
+  },
+  {
+    question: 'What photographs do I need?',
+    answer: 'Original photographs of your team, premises and business are preferred because they make the website more authentic. Digital Hero can enhance suitable photographs for website use. Licensed stock images or suitable AI-assisted visuals can be used where original photographs are unavailable.',
+  },
+  {
+    question: 'How quickly will I receive the first draft?',
+    answer: 'The initial homepage visual draft is normally presented within seven days after receiving the required information and deposit.',
+  },
+  {
+    question: 'How long does the full website take?',
+    answer: 'The complete website is normally ready within two weeks. Delays in receiving content, feedback or approval may affect the completion date.',
+  },
+  {
+    question: 'What counts as a minor content edit?',
+    answer: 'A minor edit includes small changes to existing text, contact information, opening hours, staff details, links or existing images. Each request must generally require no more than 30 minutes and must not involve new pages, new sections, layout redesigns or custom functions.',
+  },
+  {
+    question: 'Can I cancel the managed service?',
+    answer: 'Yes. There is no long-term contract. Your website remains active until the end of the paid period, followed by a 14-day payment grace period. The website may then be suspended. Website files are retained for up to 60 days after suspension.',
+  },
+  {
+    question: 'Can I move the website to another provider?',
+    answer: 'Yes. A Website Handover Package is available for RM800. It includes a website export, files, database where applicable, one complete backup and up to one hour of technical handover assistance.',
+  },
+  {
+    question: 'Can I speak to someone before making payment?',
+    answer: 'Yes. Send us a WhatsApp message and tell us briefly about your business. We will help you determine whether the package is suitable before you begin.',
+  },
+];
+---
+
+<Layout
+  title="Digital Hero – Professional Websites for Local Businesses | Malaysia"
+  description="Digital Hero plans, writes, designs, hosts and manages professional websites for dental clinics, law firms and established local businesses in Malaysia. RM2,000 setup."
+>
+  <!-- ══════════════════════════════════════════════════
+       NAV
+  ══════════════════════════════════════════════════ -->
+  <Nav client:load currentPath="/" />
+
+  <!-- ══════════════════════════════════════════════════
+       HERO
+  ══════════════════════════════════════════════════ -->
+  <section class="relative bg-dh-navy min-h-[91vh] flex items-center overflow-hidden">
+    <!-- Dot grid -->
+    <div class="absolute inset-0 hero-dots opacity-100 pointer-events-none"></div>
+    <!-- Gradient overlay bottom -->
+    <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-dh-navy to-transparent pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-20 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center w-full">
+      <!-- Left: copy -->
+      <div>
+        <div class="hero-badge gsap-reveal inline-flex items-center gap-2 bg-white/10 border border-white/15 text-white/75 text-sm px-4 py-2 rounded-full mb-6">
+          <span class="w-2 h-2 bg-dh-blue-xl rounded-full animate-pulse-slow"></span>
+          Professional Websites for Local Businesses
+        </div>
+
+        <h1 class="hero-title font-heading font-extrabold text-white leading-[1.15] mb-6">
+          <span class="gsap-reveal block text-4xl sm:text-5xl lg:text-[3.4rem] xl:text-[3.75rem]">
+            Your Business<br/>May Be Excellent.
+          </span>
+          <span class="gsap-reveal block text-4xl sm:text-5xl lg:text-[3.4rem] xl:text-[3.75rem] text-dh-blue-xl mt-2">
+            Does Your Online Presence Make That Obvious?
+          </span>
+        </h1>
+
+        <p class="hero-sub gsap-reveal text-white/65 text-lg leading-relaxed mb-8 max-w-xl">
+          Digital Hero plans, writes, designs, hosts and manages professional websites for established local businesses.
+          You provide the business information. We take care of everything else.
+        </p>
+
+        <!-- CTAs -->
+        <div class="hero-ctas gsap-reveal flex flex-wrap gap-4 mb-9">
+          <a
+            href={WA_MAIN}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2.5 bg-dh-blue text-white font-semibold px-6 py-3.5 rounded-xl hover:bg-dh-blue-l transition-colors duration-200 shadow-lg shadow-blue-900/30 cursor-pointer text-sm"
+          >
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Chat With Digital Hero on WhatsApp
+          </a>
+          <a
+            href="#process"
+            class="inline-flex items-center gap-2 border border-white/20 text-white/80 font-medium px-6 py-3.5 rounded-xl hover:bg-white/10 transition-colors duration-200 text-sm"
+          >
+            See How It Works
+            <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+        </div>
+
+        <!-- Trust bullets -->
+        <ul class="hero-badges gsap-reveal flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/55">
+          {['5-page professional website', 'First draft within 7 days', 'Complete within 2 weeks', 'Managed after launch'].map((item) => (
+            <li class="flex items-center gap-1.5">
+              <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" class="text-dh-blue-xl flex-shrink-0" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7"/></svg>
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Right: image + floating card -->
+      <div class="hero-image gsap-reveal hidden lg:block relative">
+        <div class="relative rounded-2xl overflow-hidden shadow-2xl shadow-black/50 border border-white/10">
+          <!-- Browser chrome bar -->
+          <div class="bg-dh-navy-800 px-4 py-3 flex items-center gap-2 border-b border-white/5">
+            <div class="flex gap-1.5">
+              <div class="w-3 h-3 rounded-full bg-red-500/70"></div>
+              <div class="w-3 h-3 rounded-full bg-yellow-500/70"></div>
+              <div class="w-3 h-3 rounded-full bg-green-500/70"></div>
+            </div>
+            <div class="flex-1 bg-white/5 rounded-md px-3 py-1 text-white/30 text-xs ml-2">
+              www.yourclinic.com.my
+            </div>
+          </div>
+          <img
+            src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80"
+            alt="Professional website design shown on laptop"
+            class="w-full h-72 object-cover"
+            loading="eager"
+            width="900"
+            height="288"
+          />
+        </div>
+        <!-- Floating badge -->
+        <div class="absolute -bottom-5 -left-5 bg-white rounded-2xl shadow-xl px-5 py-4 border border-dh-border">
+          <div class="text-3xl font-heading font-extrabold text-dh-navy tabular">7</div>
+          <div class="text-xs text-dh-muted font-medium mt-0.5">Days to first draft</div>
+        </div>
+        <div class="absolute -top-4 -right-4 bg-dh-blue text-white rounded-2xl shadow-xl px-4 py-3">
+          <div class="text-2xl font-heading font-extrabold tabular">RM2K</div>
+          <div class="text-[11px] font-medium opacity-80 mt-0.5">One-time setup</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       STATS BAR
+  ══════════════════════════════════════════════════ -->
+  <section class="bg-white border-y border-dh-border py-10">
+    <div class="max-w-5xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      {[
+        { num: 15, suffix: '+', label: 'Years of Experience' },
+        { num: 5,  suffix: '',  label: 'New Projects Per Month' },
+        { num: 7,  suffix: '',  label: 'Days to First Draft' },
+        { num: 2,  suffix: 'K', label: 'RM Setup Fee' },
+      ].map((stat) => (
+        <div class="gsap-reveal stat-card">
+          <div class="font-heading text-4xl font-extrabold text-dh-navy tabular">
+            <span class="counter" data-target={stat.num}>{stat.num}</span>{stat.suffix}
+          </div>
+          <p class="text-dh-muted text-sm mt-1.5 font-medium">{stat.label}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       INDUSTRY CHOOSER
+  ══════════════════════════════════════════════════ -->
+  <section class="py-20 px-4 bg-dh-bg">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-12 gsap-reveal">
+        <span class="text-dh-blue text-sm font-semibold uppercase tracking-widest">Choose Your Industry</span>
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-dh-navy mt-3 mb-4">
+          Solutions Built Around Your Type of Business
+        </h2>
+        <p class="text-dh-muted max-w-2xl mx-auto text-[17px] leading-relaxed">
+          A dental patient and a legal client do not look for the same information. Select your industry to see how Digital Hero structures your website around the decisions your prospective clients need to make.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Dental card -->
+        <a
+          href="/dental"
+          class="gsap-reveal group relative rounded-3xl overflow-hidden bg-white border border-dh-border hover:border-dh-blue hover:shadow-xl transition-all duration-300 cursor-pointer"
+        >
+          <div class="relative h-56 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=700&q=80"
+              alt="Modern dental clinic interior"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              loading="lazy"
+              width="700" height="224"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-dh-navy/80 via-dh-navy/20 to-transparent"></div>
+            <div class="absolute bottom-4 left-6">
+              <span class="bg-white/15 backdrop-blur-sm border border-white/20 text-white text-xs font-medium px-3 py-1 rounded-full">
+                Dental Clinics
+              </span>
+            </div>
+          </div>
+          <div class="p-7">
+            <h3 class="font-heading text-xl font-bold text-dh-navy mb-3 group-hover:text-dh-blue transition-colors">
+              I Run a Dental Clinic
+            </h3>
+            <p class="text-dh-muted text-[15px] leading-relaxed mb-5">
+              Help prospective patients understand your treatments, dentists, location, opening hours and appointment process.
+            </p>
+            <span class="inline-flex items-center gap-2 text-dh-blue font-semibold text-sm group-hover:gap-3 transition-all duration-200">
+              Explore Dental Clinic Websites
+              <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </span>
+          </div>
+        </a>
+
+        <!-- Law firm card -->
+        <a
+          href="/law-firm"
+          class="gsap-reveal group relative rounded-3xl overflow-hidden bg-white border border-dh-border hover:border-dh-blue hover:shadow-xl transition-all duration-300 cursor-pointer"
+        >
+          <div class="relative h-56 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=700&q=80"
+              alt="Professional law office with books and gavel"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              loading="lazy"
+              width="700" height="224"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-dh-navy/80 via-dh-navy/20 to-transparent"></div>
+            <div class="absolute bottom-4 left-6">
+              <span class="bg-white/15 backdrop-blur-sm border border-white/20 text-white text-xs font-medium px-3 py-1 rounded-full">
+                Law Firms
+              </span>
+            </div>
+          </div>
+          <div class="p-7">
+            <h3 class="font-heading text-xl font-bold text-dh-navy mb-3 group-hover:text-dh-blue transition-colors">
+              I Run a Law Firm
+            </h3>
+            <p class="text-dh-muted text-[15px] leading-relaxed mb-5">
+              Present your practice areas, lawyers, professional background and enquiry process with clarity and credibility.
+            </p>
+            <span class="inline-flex items-center gap-2 text-dh-blue font-semibold text-sm group-hover:gap-3 transition-all duration-200">
+              Explore Law Firm Websites
+              <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       PROBLEM SECTION
+  ══════════════════════════════════════════════════ -->
+  <section class="py-20 px-4 bg-dh-navy-800">
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="gsap-reveal">
+        <span class="text-dh-blue-xl text-sm font-semibold uppercase tracking-widest">The Real Problem</span>
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-white mt-3 mb-6 leading-snug">
+          A Google Profile Helps People Find Your Name.<br/>
+          <span class="text-dh-blue-xl">Your Website Helps Them Understand Your Business.</span>
+        </h2>
+      </div>
+      <div class="gsap-reveal text-white/60 text-lg leading-relaxed space-y-4 text-left max-w-3xl mx-auto mb-12">
+        <p>Imagine a prospective client has just discovered your business. They want to know:</p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-12">
+        {[
+          'What services do you provide?',
+          'Can you help with their situation?',
+          'Who will they be dealing with?',
+          'Where are you located?',
+          'What should they do next?',
+          'Are you trustworthy?',
+        ].map((q) => (
+          <div class="gsap-reveal bg-white/5 border border-white/10 rounded-xl px-5 py-4 text-white/70 text-[15px] font-medium text-left flex items-start gap-3">
+            <span class="text-dh-blue-xl mt-0.5 flex-shrink-0">?</span>
+            {q}
+          </div>
+        ))}
+      </div>
+      <div class="gsap-reveal bg-white/5 border border-white/10 rounded-2xl p-7 text-left">
+        <p class="text-white text-lg leading-relaxed">
+          If they cannot find clear answers, they may not call to ask. That is how good businesses quietly lose enquiries to competitors that present themselves more clearly online.
+        </p>
+        <p class="text-white/50 text-base mt-3">
+          Not because the competitor is necessarily better. Because the competitor made the decision easier.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       RELATABILITY / PAIN POINTS
+  ══════════════════════════════════════════════════ -->
+  <section class="py-20 px-4 bg-dh-bg">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-12 gsap-reveal">
+        <span class="text-dh-blue text-sm font-semibold uppercase tracking-widest">Sound Familiar?</span>
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-dh-navy mt-3">
+          Perhaps You Have Been Putting Off Your Website Because…
+        </h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {[
+          { icon: '💰', title: 'Unexpected Costs', body: 'Website quotations were more expensive than expected and the scope was unclear.' },
+          { icon: '🤝', title: 'Hard to Trust', body: 'You did not know which designer or developer to actually trust with your business.' },
+          { icon: '⏰', title: 'No Time for Content', body: 'You did not have the time to sit down and prepare all the written content yourself.' },
+          { icon: '📋', title: 'Unclear Structure', body: 'You were unsure what pages your website actually needed to be effective.' },
+          { icon: '⚙️', title: 'Technical Burden', body: 'You did not want to learn how to manage hosting, security updates and renewals.' },
+          { icon: '🔄', title: 'Outdated Website', body: 'You have a website already but it looks old, explains little and gives no clear next step.' },
+        ].map((card) => (
+          <div class="gsap-reveal bg-white rounded-2xl border border-dh-border p-6 hover:border-dh-blue hover:shadow-md transition-all duration-200">
+            <div class="text-3xl mb-3" aria-hidden="true">{card.icon}</div>
+            <h3 class="font-heading font-bold text-dh-navy text-base mb-2">{card.title}</h3>
+            <p class="text-dh-muted text-sm leading-relaxed">{card.body}</p>
+          </div>
+        ))}
+      </div>
+      <p class="text-center text-dh-navy font-heading font-semibold text-lg mt-10 gsap-reveal">
+        Digital Hero was created to remove those obstacles.
+      </p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       SOLUTION SECTION
+  ══════════════════════════════════════════════════ -->
+  <section class="py-20 px-4 bg-white">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-14 items-center">
+      <!-- Image -->
+      <div class="gsap-reveal relative order-2 lg:order-1">
+        <div class="rounded-3xl overflow-hidden shadow-xl">
+          <img
+            src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=750&q=80"
+            alt="Business professional managing website strategy"
+            class="w-full h-[420px] object-cover"
+            loading="lazy"
+            width="750" height="420"
+          />
+        </div>
+        <!-- Floating detail card -->
+        <div class="absolute bottom-6 right-6 bg-white rounded-2xl shadow-xl border border-dh-border px-5 py-4 max-w-[200px]">
+          <div class="flex items-center gap-2 mb-1">
+            <div class="w-2.5 h-2.5 bg-green-500 rounded-full"></div>
+            <span class="text-xs font-semibold text-dh-navy">Website Live</span>
+          </div>
+          <div class="text-xs text-dh-muted">Managed by Digital Hero</div>
+        </div>
+      </div>
+      <!-- Text -->
+      <div class="order-1 lg:order-2 gsap-reveal">
+        <span class="text-dh-blue text-sm font-semibold uppercase tracking-widest">The Solution</span>
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-dh-navy mt-3 mb-5 leading-snug">
+          You Do Not Need Another Technical Project to Manage.
+          <span class="text-dh-blue"> You Need a Website That Is Managed for You.</span>
+        </h2>
+        <p class="text-dh-muted text-[17px] leading-relaxed mb-6">
+          Digital Hero takes your business information and turns it into a clear, professional online presence. We help organise your message, prepare the copy, design the pages, enhance your images and build the complete website.
+        </p>
+        <ul class="space-y-3 mb-8">
+          {[
+            'After launch, we continue managing the technical side.',
+            'You do not need to learn any website system.',
+            'You do not need to search for hosting or security.',
+            'Your website becomes our responsibility to manage.',
+            'Your business remains yours to run.',
+          ].map((item) => (
+            <li class="flex items-start gap-3 text-dh-muted text-[15px]">
+              <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" class="text-dh-blue flex-shrink-0 mt-0.5" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7"/></svg>
+              {item}
+            </li>
+          ))}
+        </ul>
+        <a
+          href={WA_MAIN}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 bg-dh-blue text-white font-semibold px-6 py-3 rounded-xl hover:bg-dh-blue-l transition-colors text-sm cursor-pointer"
+        >
+          Ask Us About Your Website →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       WHAT IS INCLUDED
+  ══════════════════════════════════════════════════ -->
+  <section class="py-20 px-4 bg-dh-bg">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-14 gsap-reveal">
+        <span class="text-dh-blue text-sm font-semibold uppercase tracking-widest">One Complete Package</span>
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-dh-navy mt-3 mb-4">
+          Everything Included in Your Website
+        </h2>
+        <p class="text-dh-muted max-w-2xl mx-auto text-[17px]">
+          One clear package. No hidden add-ons for the essentials.
+        </p>
+      </div>
+
+      <!-- Feature grid -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {[
+          {
+            icon: `<svg width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>`,
+            title: 'Five Professionally Designed Pages',
+            body: 'Home, About, Services, FAQs and Contact — or structured around your specific business needs.',
+          },
+          {
+            icon: `<svg width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>`,
+            title: 'Website Copy Preparation',
+            body: 'You answer our guided questionnaire. We prepare and structure the website copy for your review and approval.',
+          },
+          {
+            icon: `<svg width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>`,
+            title: 'Customised Visual Direction',
+            body: 'Designed around your brand identity, industry and positioning — not a generic template.',
+          },
+          {
+            icon: `<svg width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`,
+            title: 'Images Prepared for the Website',
+            body: 'We enhance your photographs for the web. Stock or AI-assisted visuals used where originals are unavailable.',
+          },
+          {
+            icon: `<svg width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>`,
+            title: 'Mobile-Responsive Design',
+            body: 'Looks professional and functions correctly on every screen size — phone, tablet and desktop.',
+          },
+          {
+            icon: `<svg width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>`,
+            title: 'Essential Technical Features',
+            body: 'WhatsApp button, contact form, Google Maps, SSL, SEO basics, Google Search Console, professional email.',
+          },
+        ].map((card) => (
+          <div class="gsap-reveal bg-white rounded-2xl border border-dh-border p-7 hover:border-dh-blue hover:shadow-md transition-all duration-200 group">
+            <div class="w-11 h-11 bg-blue-50 rounded-xl flex items-center justify-center text-dh-blue mb-4 group-hover:bg-dh-blue group-hover:text-white transition-all duration-200" aria-hidden="true" set:html={card.icon}></div>
+            <h3 class="font-heading font-bold text-dh-navy text-base mb-2 leading-snug">{card.title}</h3>
+            <p class="text-dh-muted text-[14px] leading-relaxed">{card.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       SHOWCASE IMAGES ROW
+  ══════════════════════════════════════════════════ -->
+  <section class="py-16 px-4 bg-white overflow-hidden">
+    <div class="max-w-7xl mx-auto">
+      <p class="text-center text-dh-muted text-sm font-medium uppercase tracking-widest mb-8 gsap-reveal">How We Work</p>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        {[
+          { src: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=500&q=80', alt: 'Initial consultation and planning' },
+          { src: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=500&q=80', alt: 'Team reviewing website design' },
+          { src: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=500&q=80', alt: 'Modern professional office environment' },
+          { src: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=500&q=80', alt: 'Website analytics and launch' },
+        ].map((img) => (
+          <div class="gsap-reveal rounded-2xl overflow-hidden aspect-[4/3] shadow-sm border border-dh-border">
+            <img src={img.src} alt={img.alt} class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy" width="500" height="375" />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       PROCESS SECTION
+  ══════════════════════════════════════════════════ -->
+  <section id="process" class="py-20 px-4 bg-dh-bg">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-14 gsap-reveal">
+        <span class="text-dh-blue text-sm font-semibold uppercase tracking-widest">The Process</span>
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-dh-navy mt-3 mb-4">
+          From Business Information to Live Website
+        </h2>
+      </div>
+
+      <div class="space-y-6">
+        {[
+          {
+            step: '01',
+            title: 'Tell Us About Your Business',
+            body: 'Complete our guided online questionnaire and upload your available logo, photographs and company information. We may follow up through WhatsApp when additional details are needed.',
+          },
+          {
+            step: '02',
+            title: 'We Plan the Website',
+            body: 'We organise your pages, visitor journey, service information, calls to action and website copy — so the structure makes sense before a single page is designed.',
+          },
+          {
+            step: '03',
+            title: 'Review Your Homepage Draft',
+            body: 'Within seven days, we present the initial visual direction for your homepage. One reasonable revision round is available during the draft-review period.',
+          },
+          {
+            step: '04',
+            title: 'Approve and Complete',
+            body: 'Once you approve the direction, we build the remaining pages and complete the website. Two additional revision rounds are included after approval.',
+          },
+          {
+            step: '05',
+            title: 'Launch and Manage',
+            body: 'Your completed website is normally ready within two weeks. After launch, Digital Hero continues hosting and managing the website for you.',
+          },
+        ].map((item, idx) => (
+          <div class="gsap-reveal process-step flex gap-6 sm:gap-8 items-start group">
+            <div class="flex-shrink-0 flex flex-col items-center">
+              <div class="w-14 h-14 rounded-2xl bg-white border-2 border-dh-border group-hover:border-dh-blue group-hover:bg-dh-blue transition-all duration-300 flex items-center justify-center shadow-sm">
+                <span class="font-heading font-extrabold text-dh-navy group-hover:text-white text-sm tabular transition-colors duration-300">{item.step}</span>
+              </div>
+              {idx < 4 && <div class="w-0.5 h-10 bg-dh-border mt-2"></div>}
+            </div>
+            <div class="pt-3 pb-2">
+              <h3 class="font-heading font-bold text-dh-navy text-lg mb-2 group-hover:text-dh-blue transition-colors duration-200">{item.title}</h3>
+              <p class="text-dh-muted text-[15px] leading-relaxed">{item.body}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       GUARANTEE
+  ══════════════════════════════════════════════════ -->
+  <section class="py-16 px-4 bg-white">
+    <div class="max-w-4xl mx-auto gsap-reveal">
+      <div class="bg-gradient-to-br from-dh-navy to-dh-navy-800 rounded-3xl p-10 sm:p-14 text-center relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-48 h-48 bg-dh-blue/10 rounded-full -mr-12 -mt-12 pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-32 h-32 bg-dh-blue/10 rounded-full -ml-8 -mb-8 pointer-events-none"></div>
+        <div class="relative z-10">
+          <div class="inline-flex items-center gap-2 bg-green-500/20 border border-green-500/30 text-green-400 text-sm font-semibold px-4 py-2 rounded-full mb-6">
+            <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            RM1,000 Refundable Draft Guarantee
+          </div>
+          <h2 class="font-heading text-3xl sm:text-4xl font-bold text-white mb-5">
+            See the Direction Before Paying the Full Fee
+          </h2>
+          <p class="text-white/65 text-lg leading-relaxed mb-8 max-w-2xl mx-auto">
+            Begin with a RM1,000 refundable homepage draft deposit. Within seven days, we present the initial visual direction. If you decide not to continue — before approving the draft — we return your complete RM1,000 within seven working days. Every ringgit.
+          </p>
+          <div class="flex flex-wrap justify-center gap-4 mb-8">
+            {['No full payment upfront', 'No long-term contract', 'No design gamble'].map((item) => (
+              <span class="flex items-center gap-2 text-white/70 text-sm font-medium">
+                <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" class="text-green-400" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7"/></svg>
+                {item}
+              </span>
+            ))}
+          </div>
+          <div class="flex flex-wrap justify-center gap-4">
+            <a href={WA_MAIN} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-white text-dh-navy font-bold px-7 py-3.5 rounded-xl hover:bg-dh-bg transition-colors text-sm cursor-pointer">
+              Discuss My Website on WhatsApp
+            </a>
+            <a href={WA_DRAFT} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-white/25 text-white font-semibold px-7 py-3.5 rounded-xl hover:bg-white/10 transition-colors text-sm cursor-pointer">
+              Start My Homepage Draft
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       PRICING
+  ══════════════════════════════════════════════════ -->
+  <section id="pricing" class="py-20 px-4 bg-dh-bg">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-12 gsap-reveal">
+        <span class="text-dh-blue text-sm font-semibold uppercase tracking-widest">Pricing</span>
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-dh-navy mt-3 mb-3">
+          A Professional Website Without an Agency-Sized Bill
+        </h2>
+        <p class="text-dh-muted text-[17px]">Prices exclude SST where applicable.</p>
+      </div>
+
+      <!-- Pricing card -->
+      <div class="gsap-reveal bg-white rounded-3xl border border-dh-border shadow-lg overflow-hidden">
+        <!-- Header -->
+        <div class="bg-dh-navy px-8 py-8 sm:py-10 text-center">
+          <p class="text-dh-blue-xl text-sm font-semibold uppercase tracking-widest mb-2">Digital Hero Managed Website System</p>
+          <div class="flex items-end justify-center gap-3 mb-2">
+            <span class="font-heading text-5xl font-extrabold text-white tabular">RM2,000</span>
+            <span class="text-white/50 text-base pb-1.5">one-time setup</span>
+          </div>
+          <p class="text-white/60 text-sm">+ RM100 per month for hosting and ongoing management</p>
+        </div>
+
+        <!-- Two columns: setup / monthly -->
+        <div class="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-dh-border">
+          <!-- Setup includes -->
+          <div class="p-7 sm:p-8">
+            <h4 class="font-heading font-bold text-dh-navy text-sm uppercase tracking-wide mb-5 flex items-center gap-2">
+              <span class="bg-dh-navy text-white text-xs rounded px-2 py-0.5">RM2,000</span>
+              Setup Includes
+            </h4>
+            <ul class="space-y-3">
+              {[
+                'Five main website pages',
+                'Website copy preparation',
+                'Customised design direction',
+                'Mobile-responsive development',
+                'Image enhancement',
+                'Stock or AI-assisted visuals',
+                'WhatsApp click-to-chat',
+                'Contact form',
+                'Google Maps integration',
+                'Basic on-page SEO',
+                'Google Search Console connection',
+                'Domain setup',
+                'Three revision rounds in total',
+              ].map((item) => (
+                <li class="flex items-start gap-2.5 text-dh-muted text-sm">
+                  <svg width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" class="text-dh-blue flex-shrink-0 mt-0.5" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <!-- Monthly includes -->
+          <div class="p-7 sm:p-8">
+            <h4 class="font-heading font-bold text-dh-navy text-sm uppercase tracking-wide mb-5 flex items-center gap-2">
+              <span class="bg-dh-blue text-white text-xs rounded px-2 py-0.5">RM100/mo</span>
+              Monthly Service Includes
+            </h4>
+            <ul class="space-y-3">
+              {[
+                'Managed hosting',
+                'Domain renewal (within allowance)',
+                'SSL renewal',
+                'Security scanning',
+                'Uptime monitoring',
+                'DDoS protection',
+                'Technical management',
+                'Two minor content edits per month',
+                'One 5GB professional email account',
+                'Support within two working days',
+              ].map((item) => (
+                <li class="flex items-start gap-2.5 text-dh-muted text-sm">
+                  <svg width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" class="text-dh-blue flex-shrink-0 mt-0.5" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <div class="mt-6 p-4 bg-blue-50 rounded-xl border border-blue-100">
+              <p class="text-dh-blue text-sm font-medium">Annual billing of RM1,200 recommended for uninterrupted service.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment schedule + CTA -->
+        <div class="border-t border-dh-border px-7 sm:px-8 py-7 bg-dh-bg">
+          <h4 class="font-heading font-bold text-dh-navy text-sm uppercase tracking-wide mb-4">Payment Schedule</h4>
+          <div class="flex flex-wrap gap-3 mb-6">
+            {[
+              { label: 'RM1,000', desc: 'to begin the homepage draft' },
+              { label: 'RM1,000', desc: 'after draft approval' },
+              { label: 'RM100', desc: 'first month of managed service' },
+            ].map((p) => (
+              <div class="bg-white rounded-xl border border-dh-border px-4 py-3 text-sm">
+                <span class="font-heading font-bold text-dh-navy">{p.label}</span>
+                <span class="text-dh-muted ml-1">{p.desc}</span>
+              </div>
+            ))}
+          </div>
+          <p class="text-dh-muted text-xs mb-5">Payment via FPX, bank transfer or available payment link.</p>
+          <div class="flex flex-wrap gap-3">
+            <a href={WA_MAIN} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-dh-blue text-white font-semibold px-6 py-3 rounded-xl hover:bg-dh-blue-l transition-colors text-sm cursor-pointer">
+              Chat With Us Before Starting
+            </a>
+            <a href={WA_DRAFT} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-dh-navy text-dh-navy font-semibold px-6 py-3 rounded-xl hover:bg-dh-navy hover:text-white transition-colors text-sm cursor-pointer">
+              Start My Homepage Draft
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Additional services -->
+      <div class="mt-8 gsap-reveal bg-white rounded-2xl border border-dh-border p-7">
+        <h4 class="font-heading font-bold text-dh-navy text-sm uppercase tracking-wide mb-4">Additional Services</h4>
+        <div class="grid sm:grid-cols-2 gap-3">
+          {[
+            { item: 'Additional standard website page', price: 'RM400' },
+            { item: 'Additional minor content edit', price: 'RM50 per request' },
+            { item: 'Additional work beyond minor edits', price: 'RM100 per hour' },
+            { item: 'Additional professional email account', price: 'RM10/mo or RM100/yr' },
+            { item: 'Additional website language', price: 'RM500 (excl. translation)' },
+            { item: 'Website handover package', price: 'RM800' },
+          ].map((row) => (
+            <div class="flex justify-between items-start gap-2 py-2 border-b border-dh-border last:border-0">
+              <span class="text-dh-muted text-sm">{row.item}</span>
+              <span class="text-dh-navy font-semibold text-sm whitespace-nowrap">{row.price}</span>
+            </div>
+          ))}
+        </div>
+        <p class="text-xs text-dh-muted mt-3">Complex pages, booking systems, custom integrations and logo design are quoted separately.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       WHO IS IT FOR
+  ══════════════════════════════════════════════════ -->
+  <section class="py-20 px-4 bg-white">
+    <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-8">
+      <!-- Good fit -->
+      <div class="gsap-reveal bg-dh-bg rounded-2xl border border-dh-border p-8">
+        <div class="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center mb-5">
+          <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" class="text-green-600" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7"/></svg>
+        </div>
+        <h3 class="font-heading font-bold text-dh-navy text-xl mb-5">A Good Fit If…</h3>
+        <ul class="space-y-3">
+          {[
+            'You operate an established local or professional business.',
+            'You need a first website or want to replace an outdated one.',
+            'You want someone to prepare the structure and copy with you.',
+            'You prefer WhatsApp communication rather than technical meetings.',
+            'You want a professional website without managing the technology.',
+            'You value clarity, reliability and ongoing support.',
+          ].map((item) => (
+            <li class="flex items-start gap-2.5 text-dh-muted text-sm">
+              <svg width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" class="text-green-500 flex-shrink-0 mt-0.5" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7"/></svg>
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Not a fit -->
+      <div class="gsap-reveal bg-dh-bg rounded-2xl border border-dh-border p-8">
+        <div class="w-10 h-10 bg-red-50 rounded-xl flex items-center justify-center mb-5">
+          <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" class="text-red-400" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </div>
+        <h3 class="font-heading font-bold text-dh-navy text-xl mb-5">May Not Be Suitable If…</h3>
+        <ul class="space-y-3">
+          {[
+            'You require a large ecommerce platform.',
+            'You need a complicated appointment or membership system.',
+            'You need dozens of pages.',
+            'You require custom software development.',
+            'You want daily unlimited content changes.',
+            'You want to continually redesign the website yourself.',
+          ].map((item) => (
+            <li class="flex items-start gap-2.5 text-dh-muted text-sm">
+              <svg width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" class="text-red-400 flex-shrink-0 mt-0.5" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+              {item}
+            </li>
+          ))}
+        </ul>
+        <p class="text-xs text-dh-muted mt-5 border-t border-dh-border pt-4">These requirements can still be discussed, but they are not included in the RM2,000 package.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       EXPERIENCE + CAPACITY
+  ══════════════════════════════════════════════════ -->
+  <section class="py-20 px-4 bg-dh-bg">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+      <div class="gsap-reveal">
+        <span class="text-dh-blue text-sm font-semibold uppercase tracking-widest">Our Approach</span>
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-dh-navy mt-3 mb-5 leading-snug">
+          Built on 15 Years of Business, Digital and Technology Experience
+        </h2>
+        <p class="text-dh-muted text-[17px] leading-relaxed mb-6">
+          Digital Hero understands that a website is not merely a collection of attractive pages. It must help a real business communicate clearly to real people. Our approach is shaped by 15 years of experience across business, digital projects, technology and customer-facing operations.
+        </p>
+        <p class="text-dh-muted text-[17px] leading-relaxed mb-8">
+          That experience goes into the way we organise your message, present your services and make the next step easier for your visitors.
+        </p>
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-6">
+          <h4 class="font-heading font-bold text-dh-navy text-base mb-2">Why We Accept Only 5 New Projects Each Month</h4>
+          <p class="text-dh-muted text-sm leading-relaxed">
+            Every website requires planning, content preparation, design, revisions and communication. To protect turnaround time and service quality, Digital Hero accepts a maximum of five new managed website projects each month.
+          </p>
+          <a href={WA_MAIN} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-dh-blue font-semibold text-sm mt-4 hover:underline cursor-pointer">
+            Check Current Availability →
+          </a>
+        </div>
+      </div>
+      <div class="gsap-reveal relative">
+        <div class="rounded-3xl overflow-hidden shadow-xl">
+          <img
+            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=750&q=80"
+            alt="Professional team collaborating on business strategy"
+            class="w-full h-[420px] object-cover"
+            loading="lazy"
+            width="750" height="420"
+          />
+        </div>
+        <div class="absolute top-6 -left-5 bg-white rounded-2xl shadow-xl border border-dh-border px-5 py-4">
+          <div class="font-heading font-extrabold text-dh-navy text-2xl tabular">15+</div>
+          <div class="text-xs text-dh-muted font-medium">Years Experience</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       FAQ
+  ══════════════════════════════════════════════════ -->
+  <section id="faq" class="py-20 px-4 bg-white">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-12 gsap-reveal">
+        <span class="text-dh-blue text-sm font-semibold uppercase tracking-widest">Questions</span>
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-dh-navy mt-3">
+          Frequently Asked Questions
+        </h2>
+      </div>
+      <div class="gsap-reveal">
+        <FAQAccordion items={faqs} client:load />
+      </div>
+      <p class="text-center text-dh-muted text-sm mt-8 gsap-reveal">
+        Have a question that is not listed here?
+        <a href={WA_MAIN} target="_blank" rel="noopener noreferrer" class="text-dh-blue font-semibold ml-1 hover:underline cursor-pointer">
+          Send us a WhatsApp message →
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       FINAL CTA
+  ══════════════════════════════════════════════════ -->
+  <section class="py-20 px-4 bg-dh-navy relative overflow-hidden">
+    <div class="absolute inset-0 hero-dots opacity-50 pointer-events-none"></div>
+    <div class="relative z-10 max-w-3xl mx-auto text-center gsap-reveal">
+      <h2 class="font-heading text-3xl sm:text-5xl font-extrabold text-white leading-tight mb-5">
+        Your Business Has Already Done the Hard Work.
+        <span class="block text-dh-blue-xl mt-2">Now Let Your Online Presence Reflect It.</span>
+      </h2>
+      <p class="text-white/60 text-lg leading-relaxed mb-8 max-w-xl mx-auto">
+        Tell us what kind of business you operate. No technical preparation required. No long meeting necessary. Start with a simple WhatsApp conversation.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4 mb-6">
+        <a
+          href={WA_MAIN}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2.5 bg-dh-blue text-white font-bold px-8 py-4 rounded-xl hover:bg-dh-blue-l transition-colors shadow-lg shadow-blue-900/40 text-base cursor-pointer"
+        >
+          <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Chat With Digital Hero on WhatsApp
+        </a>
+        <a href={WA_DRAFT} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-white/25 text-white font-semibold px-7 py-4 rounded-xl hover:bg-white/10 transition-colors text-base cursor-pointer">
+          Start My Homepage Draft
+        </a>
+      </div>
+      <p class="text-white/35 text-sm">Only five new managed website projects are accepted each month.</p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════════════════ -->
+  <footer class="bg-dh-navy-800 border-t border-white/5 py-12 px-4">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row justify-between items-start gap-8 mb-8">
+        <!-- Brand -->
+        <div class="max-w-xs">
+          <div class="flex items-center gap-2.5 mb-3">
+            <div class="w-8 h-8 bg-white rounded-lg flex items-center justify-center">
+              <span class="text-dh-navy font-heading font-bold text-xs">DH</span>
+            </div>
+            <span class="font-heading font-bold text-white text-lg">Digital Hero</span>
+          </div>
+          <p class="text-white/40 text-sm leading-relaxed">
+            Professional websites for dental clinics, law firms and established local businesses in Malaysia.
+          </p>
+        </div>
+        <!-- Links -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-x-12 gap-y-3 text-sm">
+          {[
+            { label: 'Dental Clinics', href: '/dental' },
+            { label: 'Law Firms', href: '/law-firm' },
+            { label: 'How It Works', href: '/#process' },
+            { label: 'Pricing', href: '/#pricing' },
+            { label: 'FAQs', href: '/#faq' },
+            { label: 'WhatsApp Us', href: WA_MAIN },
+          ].map((link) => (
+            <a
+              href={link.href}
+              target={link.href.startsWith('http') ? '_blank' : undefined}
+              rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+              class="text-white/40 hover:text-white transition-colors"
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+      </div>
+      <div class="border-t border-white/5 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3">
+        <p class="text-white/25 text-xs">© 2025 Digital Hero Flow Solutions. All rights reserved.</p>
+        <p class="text-white/25 text-xs">Malaysia · Kuala Lumpur</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ══════════════════════════════════════════════════
+       GSAP ANIMATIONS
+  ══════════════════════════════════════════════════ -->
+  <script>
+    import gsap from 'gsap';
+    import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Hide all reveal targets immediately so JS controls visibility
+    gsap.set('.gsap-reveal', { autoAlpha: 0, y: 36 });
+
+    // ── Hero reveal sequence ──
+    const heroTl = gsap.timeline({ delay: 0.1 });
+    heroTl
+      .to('.hero-badge', {
+        autoAlpha: 1, y: 0, duration: 0.55, ease: 'power2.out',
+        from: { autoAlpha: 0, y: 24 },
+      })
+      .fromTo(
+        '.hero-title .gsap-reveal',
+        { autoAlpha: 0, y: 40 },
+        { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.12, ease: 'power3.out' },
+        '-=0.25'
+      )
+      .fromTo(
+        '.hero-sub',
+        { autoAlpha: 0, y: 24 },
+        { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power2.out' },
+        '-=0.35'
+      )
+      .fromTo(
+        '.hero-ctas',
+        { autoAlpha: 0, y: 20 },
+        { autoAlpha: 1, y: 0, duration: 0.5, ease: 'power2.out' },
+        '-=0.3'
+      )
+      .fromTo(
+        '.hero-badges',
+        { autoAlpha: 0, y: 16 },
+        { autoAlpha: 1, y: 0, duration: 0.5, ease: 'power2.out' },
+        '-=0.25'
+      )
+      .fromTo(
+        '.hero-image',
+        { autoAlpha: 0, x: 40, scale: 0.97 },
+        { autoAlpha: 1, x: 0, scale: 1, duration: 0.8, ease: 'power2.out' },
+        '-=0.6'
+      );
+
+    // ── Scroll-triggered fade-up for all .gsap-reveal elements ──
+    gsap.utils.toArray<HTMLElement>('.gsap-reveal').forEach((el) => {
+      // Skip hero elements already animated
+      if (el.closest('.hero-badge, .hero-title, .hero-sub, .hero-ctas, .hero-badges, .hero-image')) return;
+
+      gsap.fromTo(
+        el,
+        { autoAlpha: 0, y: 36 },
+        {
+          autoAlpha: 1, y: 0,
+          duration: 0.75,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 87%',
+            toggleActions: 'play none none none',
+          },
+        }
+      );
+    });
+
+    // ── Stat counters ──
+    gsap.utils.toArray<HTMLElement>('.counter').forEach((el) => {
+      const target = parseInt(el.dataset.target ?? '0', 10);
+      const obj = { val: 0 };
+      gsap.to(obj, {
+        val: target,
+        duration: 2,
+        ease: 'power2.out',
+        scrollTrigger: { trigger: el, start: 'top 82%', once: true },
+        onUpdate() { el.textContent = String(Math.round(obj.val)); },
+      });
+    });
+
+    // ── Process steps stagger ──
+    gsap.fromTo(
+      '.process-step',
+      { autoAlpha: 0, x: -30 },
+      {
+        autoAlpha: 1, x: 0,
+        duration: 0.6,
+        stagger: 0.15,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: '#process',
+          start: 'top 80%',
+          toggleActions: 'play none none none',
+        },
+      }
+    );
+  </script>
+</Layout>

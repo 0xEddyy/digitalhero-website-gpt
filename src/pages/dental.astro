@@ -1,0 +1,458 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav';
+import FAQAccordion from '../components/FAQAccordion';
+import type { FAQItem } from '../components/FAQAccordion';
+
+const WA_DENTAL = 'https://wa.me/60123456789?text=Hello%20Digital%20Hero.%20I%20run%20a%20dental%20clinic%20in%20__________.%20I%20would%20like%20to%20learn%20more%20about%20the%20RM2%2C000%20Managed%20Website%20System%20for%20dental%20clinics.';
+const WA_DRAFT  = 'https://wa.me/60123456789?text=Hello%20Digital%20Hero.%20I%20would%20like%20to%20start%20my%20dental%20clinic%20homepage%20draft.';
+
+const faqs: FAQItem[] = [
+  { question: 'Can the website show all our treatments?', answer: 'Yes, provided the information fits within the five-page structure. Clinics with many treatments may add individual service pages for RM400 per standard page.' },
+  { question: 'Can patients book appointments online?', answer: 'A WhatsApp appointment button and enquiry form are included. A full appointment-booking system is quoted separately.' },
+  { question: 'Can treatment prices be displayed?', answer: 'This depends on the clinic\'s preferred approach and applicable professional requirements. Any displayed fees and conditions must be checked and approved by the clinic before publication.' },
+  { question: 'Can we show patient reviews?', answer: 'Patient testimonials or reviews should only be used when the clinic has the appropriate permission and the information is presented accurately. The clinic remains responsible for approving their use.' },
+  { question: 'Can we show before-and-after photographs?', answer: 'Only suitable materials supplied and approved by the clinic should be considered. The clinic remains responsible for patient consent, confidentiality and professional compliance.' },
+  { question: 'What if we do not have professional clinic photographs?', answer: 'You may begin with suitable existing photographs. We can enhance them for the website and use licensed stock or non-representational visuals where necessary. A future photography session can be quoted separately.' },
+  { question: 'Can we update a dentist\'s profile later?', answer: 'Yes. Two minor monthly content edits are included in the managed service, subject to the minor-edit limit.' },
+  { question: 'Do you guarantee that our clinic will rank first on Google?', answer: 'No. The package includes foundational on-page SEO and indexing setup. Search rankings depend on many factors and no responsible provider should promise a particular position.' },
+];
+---
+
+<Layout
+  title="Dental Clinic Websites Malaysia – Digital Hero | RM2,000 Managed Website"
+  description="Digital Hero builds and manages professional dental clinic websites in Malaysia. Help prospective patients find your treatments, dentists and appointment process. RM2,000 setup."
+>
+  <Nav client:load currentPath="/dental" />
+
+  <!-- ══════════════════════════════════════════════════
+       HERO
+  ══════════════════════════════════════════════════ -->
+  <section class="relative bg-dh-navy min-h-[85vh] flex items-center overflow-hidden">
+    <div class="absolute inset-0 hero-dots pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-dh-navy to-transparent pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-20 grid lg:grid-cols-2 gap-12 items-center w-full">
+      <!-- Left -->
+      <div>
+        <div class="hero-badge gsap-reveal inline-flex items-center gap-2 bg-white/10 border border-white/15 text-white/75 text-sm px-4 py-2 rounded-full mb-6">
+          <span class="w-2 h-2 bg-blue-400 rounded-full animate-pulse-slow"></span>
+          Dental Clinic Websites
+        </div>
+        <h1 class="gsap-reveal font-heading font-extrabold text-white text-4xl sm:text-5xl lg:text-[3.2rem] leading-[1.15] mb-6">
+          Before a Patient Books an Appointment, They Want to Feel Confident About the Clinic.
+        </h1>
+        <p class="gsap-reveal text-white/65 text-lg leading-relaxed mb-8 max-w-xl">
+          Digital Hero builds and manages professional websites that help prospective patients understand your clinic, dental services, practitioners, location and appointment process.
+        </p>
+        <div class="gsap-reveal flex flex-wrap gap-4 mb-9">
+          <a href={WA_DENTAL} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 bg-dh-blue text-white font-semibold px-6 py-3.5 rounded-xl hover:bg-dh-blue-l transition-colors shadow-lg shadow-blue-900/30 text-sm cursor-pointer">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Discuss My Dental Clinic on WhatsApp
+          </a>
+          <a href="#pricing" class="inline-flex items-center gap-2 border border-white/20 text-white/80 font-medium px-6 py-3.5 rounded-xl hover:bg-white/10 transition-colors text-sm">
+            See the Package →
+          </a>
+        </div>
+        <ul class="gsap-reveal flex flex-wrap gap-x-5 gap-y-2 text-sm text-white/50">
+          {['5 professionally designed pages','First draft in 7 days','Complete in 2 weeks','RM1,000 refundable deposit'].map((t) => (
+            <li class="flex items-center gap-1.5">
+              <svg width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" class="text-dh-blue-xl" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7"/></svg>
+              {t}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <!-- Right: dental image -->
+      <div class="gsap-reveal hidden lg:block relative">
+        <div class="rounded-3xl overflow-hidden shadow-2xl shadow-black/40 border border-white/10">
+          <img
+            src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=800&q=80"
+            alt="Professional dentist in a modern dental clinic"
+            class="w-full h-[420px] object-cover"
+            loading="eager"
+            width="800" height="420"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-dh-navy/60 to-transparent rounded-3xl"></div>
+        </div>
+        <div class="absolute -bottom-4 -left-5 bg-white rounded-2xl shadow-xl px-5 py-4 border border-dh-border">
+          <div class="text-2xl font-heading font-extrabold text-dh-navy tabular">RM2K</div>
+          <div class="text-xs text-dh-muted font-medium mt-0.5">Complete website setup</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       PROBLEM
+  ══════════════════════════════════════════════════ -->
+  <section class="py-20 px-4 bg-dh-navy-800">
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="gsap-reveal">
+        <span class="text-dh-blue-xl text-sm font-semibold uppercase tracking-widest">The Gap</span>
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-white mt-3 mb-6 leading-snug">
+          Your Clinic May Already Appear on Google.<br/>
+          <span class="text-dh-blue-xl">But Can a New Patient Find the Answers They Need?</span>
+        </h2>
+        <p class="text-white/55 text-lg mb-10">A Google listing shows your name and number. A prospective patient still wants to know:</p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-10">
+        {[
+          'What dental services are available?',
+          'Who are the dentists?',
+          'What qualifications do they hold?',
+          'Does the clinic handle my concern?',
+          'What are the opening hours?',
+          'Is parking available?',
+          'How can I request an appointment?',
+          'What should I expect before visiting?',
+        ].map((q) => (
+          <div class="gsap-reveal bg-white/5 border border-white/10 rounded-xl px-4 py-4 text-white/65 text-sm text-left flex items-start gap-2">
+            <span class="text-dh-blue-xl flex-shrink-0 mt-0.5 font-bold">?</span>
+            {q}
+          </div>
+        ))}
+      </div>
+      <p class="gsap-reveal text-white/55 text-base max-w-2xl mx-auto">
+        When those answers are scattered, missing or difficult to understand, contacting the clinic feels like a bigger step. A well-structured website reduces that uncertainty.
+      </p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       IMAGE GALLERY: Clinic photos
+  ══════════════════════════════════════════════════ -->
+  <section class="py-14 px-4 bg-dh-bg">
+    <div class="max-w-7xl mx-auto">
+      <p class="text-center text-dh-muted text-sm font-medium uppercase tracking-widest mb-6 gsap-reveal">What a Professional Dental Website Presents</p>
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+        {[
+          { src: 'https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=500&q=80', alt: 'Modern dental equipment and treatment room' },
+          { src: 'https://images.unsplash.com/photo-1609840113935-6de764d4f6e1?auto=format&fit=crop&w=500&q=80', alt: 'Dental clinic reception and waiting area' },
+          { src: 'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=500&q=80', alt: 'Dentist consulting with a patient' },
+        ].map((img) => (
+          <div class="gsap-reveal rounded-2xl overflow-hidden aspect-[4/3] shadow-sm border border-dh-border">
+            <img src={img.src} alt={img.alt} class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy" width="500" height="375"/>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       PAIN POINTS
+  ══════════════════════════════════════════════════ -->
+  <section class="py-20 px-4 bg-white">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-12 gsap-reveal">
+        <span class="text-dh-blue text-sm font-semibold uppercase tracking-widest">Common Problems</span>
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-dh-navy mt-3">
+          Problems We Help Dental Clinics Correct
+        </h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {[
+          { title: 'No Website', body: 'Patients can find the clinic name, but cannot properly explore its services or background.' },
+          { title: 'An Outdated Website', body: 'Modern facilities and experienced practitioners — but the website makes the business look neglected.' },
+          { title: 'Treatment Names Without Explanation', body: 'A long list of treatments does not help a patient understand what each service actually relates to.' },
+          { title: 'No Clear Appointment Route', body: 'The visitor reads the website but cannot immediately see whether to call, WhatsApp or submit an enquiry.' },
+          { title: 'Generic Images Everywhere', body: 'Stock photographs may look polished, but they should not replace genuine clinic and practitioner photos.' },
+          { title: 'Too Much Medical Language', body: 'Visitors need accurate information written in a way that ordinary patients can easily understand.' },
+        ].map((card) => (
+          <div class="gsap-reveal bg-dh-bg rounded-2xl border border-dh-border p-6 hover:border-dh-blue hover:shadow-md transition-all duration-200">
+            <div class="w-2 h-2 rounded-full bg-dh-blue mb-3"></div>
+            <h3 class="font-heading font-bold text-dh-navy text-base mb-2">{card.title}</h3>
+            <p class="text-dh-muted text-sm leading-relaxed">{card.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       SOLUTION: 5-PAGE STRUCTURE
+  ══════════════════════════════════════════════════ -->
+  <section class="py-20 px-4 bg-dh-bg">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-14 items-center">
+      <div class="gsap-reveal">
+        <span class="text-dh-blue text-sm font-semibold uppercase tracking-widest">The Website Structure</span>
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-dh-navy mt-3 mb-6 leading-snug">
+          A Professional Website Structured Around Patient Questions
+        </h2>
+        <p class="text-dh-muted text-[16px] leading-relaxed mb-8">
+          Digital Hero helps organise your clinic information into a clear five-page website designed around the real questions prospective patients ask.
+        </p>
+        <div class="space-y-4">
+          {[
+            { num: '1', title: 'Home', body: 'An introduction to the clinic, core dental services, location and primary appointment action.' },
+            { num: '2', title: 'About the Clinic and Dentists', body: 'The clinic background, practitioner profiles, qualifications and genuine clinic photographs.' },
+            { num: '3', title: 'Dental Services', body: 'A clear overview of available treatments and the concerns they are intended to address.' },
+            { num: '4', title: 'Patient Information and FAQs', body: 'Common questions about appointments, payment, preparation, parking and operating hours.' },
+            { num: '5', title: 'Contact and Appointment Enquiry', body: 'Google Maps, opening hours, telephone, WhatsApp button and an enquiry form.' },
+          ].map((page) => (
+            <div class="flex gap-4 items-start">
+              <div class="w-8 h-8 rounded-lg bg-dh-blue/10 flex items-center justify-center flex-shrink-0">
+                <span class="font-heading font-bold text-dh-blue text-sm">{page.num}</span>
+              </div>
+              <div>
+                <h4 class="font-heading font-bold text-dh-navy text-sm mb-0.5">{page.title}</h4>
+                <p class="text-dh-muted text-sm leading-relaxed">{page.body}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <!-- Right image -->
+      <div class="gsap-reveal relative">
+        <div class="rounded-3xl overflow-hidden shadow-xl border border-dh-border">
+          <img
+            src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=750&q=80"
+            alt="Clean and modern dental clinic interior"
+            class="w-full h-[460px] object-cover"
+            loading="lazy"
+            width="750" height="460"
+          />
+        </div>
+        <div class="absolute -bottom-4 -right-4 bg-white rounded-2xl shadow-xl border border-dh-border px-5 py-4">
+          <div class="font-heading font-extrabold text-dh-navy text-2xl tabular">5</div>
+          <div class="text-xs text-dh-muted font-medium">Pages included</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       FEATURES GRID
+  ══════════════════════════════════════════════════ -->
+  <section class="py-20 px-4 bg-white">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-12 gsap-reveal">
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-dh-navy">
+          What Your Dental Clinic Website Includes
+        </h2>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+        {[
+          'Five professionally designed pages',
+          'Mobile-responsive layout',
+          'Clinic copy preparation',
+          'Image enhancement',
+          'WhatsApp appointment button',
+          'Contact enquiry form',
+          'Google Maps integration',
+          'Opening hours and contact info',
+          'Basic on-page SEO',
+          'Google Search Console connection',
+          'Domain setup and renewal',
+          'SSL certificate',
+          'One professional email account',
+          'Privacy and utility pages',
+          'Three revision rounds',
+          'Ongoing website management',
+        ].map((item) => (
+          <div class="gsap-reveal flex items-start gap-2.5 py-3 px-4 bg-dh-bg rounded-xl border border-dh-border text-sm text-dh-muted">
+            <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" class="text-dh-blue flex-shrink-0 mt-0.5" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7"/></svg>
+            {item}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       PHOTOGRAPHY SECTION
+  ══════════════════════════════════════════════════ -->
+  <section class="py-20 px-4 bg-dh-bg">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+      <!-- Images grid -->
+      <div class="gsap-reveal grid grid-cols-2 gap-4">
+        {[
+          { src: 'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=400&q=80', alt: 'Dentist and patient' },
+          { src: 'https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=400&q=80', alt: 'Dental tools and equipment' },
+          { src: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=400&q=80', alt: 'Modern treatment room' },
+          { src: 'https://images.unsplash.com/photo-1609840113935-6de764d4f6e1?auto=format&fit=crop&w=400&q=80', alt: 'Dental clinic reception' },
+        ].map((img) => (
+          <div class="rounded-2xl overflow-hidden aspect-square shadow border border-dh-border">
+            <img src={img.src} alt={img.alt} class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy" width="400" height="400"/>
+          </div>
+        ))}
+      </div>
+      <!-- Text -->
+      <div class="gsap-reveal">
+        <span class="text-dh-blue text-sm font-semibold uppercase tracking-widest">Photography</span>
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-dh-navy mt-3 mb-5 leading-snug">
+          A Real Clinic Should Look Like a Real Clinic
+        </h2>
+        <p class="text-dh-muted text-[16px] leading-relaxed mb-6">
+          Where possible, we recommend providing photographs of your clinic exterior, reception area, treatment rooms, dentists and staff, facilities and equipment, and nearby landmarks or parking access.
+        </p>
+        <div class="space-y-3 mb-7">
+          {[
+            'Digital Hero can enhance suitable photographs for online use.',
+            'Licensed stock photographs used when appropriate.',
+            'AI-generated people will not be presented as your actual dentists or patients.',
+          ].map((item) => (
+            <div class="flex items-start gap-2.5 text-dh-muted text-sm">
+              <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" class="text-dh-blue flex-shrink-0 mt-0.5" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7"/></svg>
+              {item}
+            </div>
+          ))}
+        </div>
+        <a href={WA_DENTAL} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-dh-blue text-white font-semibold px-6 py-3 rounded-xl hover:bg-dh-blue-l transition-colors text-sm cursor-pointer">
+          Discuss My Clinic Photos →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       PROCESS
+  ══════════════════════════════════════════════════ -->
+  <section class="py-20 px-4 bg-white">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-12 gsap-reveal">
+        <span class="text-dh-blue text-sm font-semibold uppercase tracking-widest">The Process</span>
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-dh-navy mt-3">
+          How Your Dental Clinic Website Is Created
+        </h2>
+      </div>
+      <div class="space-y-5">
+        {[
+          { step: '01', title: 'Tell Us About the Clinic', body: 'Complete the online questionnaire and upload your available logo, photographs and practitioner information.' },
+          { step: '02', title: 'We Prepare the Direction', body: 'Digital Hero organises the pages, messages and patient enquiry journey.' },
+          { step: '03', title: 'Review the Homepage Draft', body: 'Receive the initial homepage direction within seven days. One reasonable draft revision is included before approval.' },
+          { step: '04', title: 'Complete and Approve the Website', body: 'After approval, we build the remaining pages and provide two further revision rounds.' },
+          { step: '05', title: 'Launch and Manage', body: 'Your website is normally completed within two weeks and remains managed by Digital Hero after launch.' },
+        ].map((item, idx) => (
+          <div class="gsap-reveal process-step flex gap-6 items-start group">
+            <div class="flex-shrink-0 flex flex-col items-center">
+              <div class="w-12 h-12 rounded-xl bg-dh-bg border-2 border-dh-border group-hover:border-dh-blue group-hover:bg-dh-blue transition-all duration-300 flex items-center justify-center">
+                <span class="font-heading font-extrabold text-dh-navy group-hover:text-white text-sm tabular transition-colors">{item.step}</span>
+              </div>
+              {idx < 4 && <div class="w-0.5 h-8 bg-dh-border mt-2"></div>}
+            </div>
+            <div class="pt-2">
+              <h3 class="font-heading font-bold text-dh-navy text-base mb-1 group-hover:text-dh-blue transition-colors">{item.title}</h3>
+              <p class="text-dh-muted text-sm leading-relaxed">{item.body}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       GUARANTEE
+  ══════════════════════════════════════════════════ -->
+  <section class="py-16 px-4 bg-dh-bg">
+    <div class="max-w-4xl mx-auto gsap-reveal">
+      <div class="bg-gradient-to-br from-dh-navy to-dh-navy-800 rounded-3xl p-10 sm:p-12 text-center relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-40 h-40 bg-dh-blue/10 rounded-full -mr-10 -mt-10 pointer-events-none"></div>
+        <div class="relative z-10">
+          <div class="inline-flex items-center gap-2 bg-green-500/20 border border-green-500/30 text-green-400 text-sm font-semibold px-4 py-2 rounded-full mb-6">
+            RM1,000 Refundable Draft Guarantee
+          </div>
+          <h2 class="font-heading text-2xl sm:text-3xl font-bold text-white mb-4">
+            Review Your Clinic's Homepage Direction Without Risking the Full Fee
+          </h2>
+          <p class="text-white/60 text-base leading-relaxed mb-7 max-w-xl mx-auto">
+            Begin with a RM1,000 refundable deposit. We present the initial homepage visual direction within seven days. If you decide not to proceed before approval, your complete RM1,000 is refunded within seven working days.
+          </p>
+          <div class="flex flex-wrap justify-center gap-4">
+            <a href={WA_DENTAL} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-white text-dh-navy font-bold px-6 py-3.5 rounded-xl hover:bg-dh-bg transition-colors text-sm cursor-pointer">Ask About the Guarantee</a>
+            <a href={WA_DRAFT} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-white/25 text-white font-semibold px-6 py-3.5 rounded-xl hover:bg-white/10 transition-colors text-sm cursor-pointer">Start My Homepage Draft</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       PRICING
+  ══════════════════════════════════════════════════ -->
+  <section id="pricing" class="py-20 px-4 bg-white">
+    <div class="max-w-3xl mx-auto text-center gsap-reveal">
+      <span class="text-dh-blue text-sm font-semibold uppercase tracking-widest">Pricing</span>
+      <h2 class="font-heading text-3xl sm:text-4xl font-bold text-dh-navy mt-3 mb-4">Dental Clinic Managed Website</h2>
+      <div class="bg-dh-bg rounded-3xl border border-dh-border p-10 mt-8 text-center">
+        <div class="flex items-end justify-center gap-3 mb-1">
+          <span class="font-heading text-5xl font-extrabold text-dh-navy tabular">RM2,000</span>
+          <span class="text-dh-muted text-base pb-1.5">one-time setup</span>
+        </div>
+        <p class="text-dh-muted mb-8">+ RM100 per month — managed hosting, SSL, security, 2 edits/month, email</p>
+        <p class="text-xs text-dh-muted mb-8">Prices exclude SST where applicable. Annual billing of RM1,200 recommended.</p>
+        <div class="flex flex-wrap justify-center gap-4">
+          <a href={WA_DENTAL} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-dh-blue text-white font-semibold px-6 py-3 rounded-xl hover:bg-dh-blue-l transition-colors text-sm cursor-pointer">Discuss My Dental Clinic</a>
+          <a href={WA_DRAFT} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-dh-navy text-dh-navy font-semibold px-6 py-3 rounded-xl hover:bg-dh-navy hover:text-white transition-colors text-sm cursor-pointer">Start My Homepage Draft</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       FAQ
+  ══════════════════════════════════════════════════ -->
+  <section class="py-20 px-4 bg-dh-bg">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-12 gsap-reveal">
+        <span class="text-dh-blue text-sm font-semibold uppercase tracking-widest">Questions</span>
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-dh-navy mt-3">Dental Clinic Website Questions</h2>
+      </div>
+      <div class="gsap-reveal">
+        <FAQAccordion items={faqs} client:load />
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       FINAL CTA
+  ══════════════════════════════════════════════════ -->
+  <section class="py-20 px-4 bg-dh-navy relative overflow-hidden">
+    <div class="absolute inset-0 hero-dots opacity-50 pointer-events-none"></div>
+    <div class="relative z-10 max-w-2xl mx-auto text-center gsap-reveal">
+      <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-white mb-5 leading-tight">
+        Let Prospective Patients See the Clinic Behind the Google Listing
+      </h2>
+      <p class="text-white/55 text-lg mb-8">Tell us about your clinic, current online presence and the services you want to present. Start with a simple WhatsApp conversation.</p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href={WA_DENTAL} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 bg-dh-blue text-white font-bold px-7 py-4 rounded-xl hover:bg-dh-blue-l transition-colors text-base cursor-pointer">
+          Discuss My Dental Clinic
+        </a>
+        <a href={WA_DRAFT} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-white/25 text-white font-semibold px-7 py-4 rounded-xl hover:bg-white/10 transition-colors text-base cursor-pointer">
+          Start My Homepage Draft
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-dh-navy-800 border-t border-white/5 py-10 px-4 text-center">
+    <a href="/" class="inline-flex items-center gap-2.5 mb-4">
+      <div class="w-7 h-7 bg-white rounded-lg flex items-center justify-center"><span class="text-dh-navy font-heading font-bold text-xs">DH</span></div>
+      <span class="font-heading font-bold text-white">Digital Hero</span>
+    </a>
+    <p class="text-white/30 text-xs">© 2025 Digital Hero Flow Solutions. All rights reserved.</p>
+  </footer>
+
+  <script>
+    import gsap from 'gsap';
+    import { ScrollTrigger } from 'gsap/ScrollTrigger';
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.set('.gsap-reveal', { autoAlpha: 0, y: 34 });
+
+    // Hero reveal
+    gsap.timeline({ delay: 0.1 })
+      .fromTo('.hero-badge', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: 'power2.out' })
+      .fromTo('.hero-badge ~ *', { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.65, stagger: 0.1, ease: 'power2.out' }, '-=0.2');
+
+    // Scroll reveals
+    gsap.utils.toArray<HTMLElement>('.gsap-reveal').forEach((el) => {
+      gsap.fromTo(el,
+        { autoAlpha: 0, y: 34 },
+        { autoAlpha: 1, y: 0, duration: 0.72, ease: 'power2.out',
+          scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' }
+        }
+      );
+    });
+  </script>
+</Layout>

@@ -1,0 +1,485 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav';
+import FAQAccordion from '../components/FAQAccordion';
+import type { FAQItem } from '../components/FAQAccordion';
+
+const WA_LAW   = 'https://wa.me/60123456789?text=Hello%20Digital%20Hero.%20I%20represent%20a%20law%20firm%20in%20__________.%20I%20would%20like%20to%20learn%20more%20about%20the%20RM2%2C000%20Managed%20Website%20System%20for%20law%20firms.';
+const WA_DRAFT = 'https://wa.me/60123456789?text=Hello%20Digital%20Hero.%20I%20would%20like%20to%20start%20my%20law%20firm%20homepage%20draft.';
+
+const faqs: FAQItem[] = [
+  { question: 'Can you write the content for our firm?', answer: 'Yes. Digital Hero prepares the initial copy from your approved information. The firm must review and approve the final legal, factual and professional content.' },
+  { question: 'Can we create separate pages for each practice area?', answer: 'Yes. These pages may be included within the five-page allowance or added for RM400 per standard page.' },
+  { question: 'Can the website publish our professional fees?', answer: 'The content of the website must follow the professional requirements applicable to the firm. Digital Hero will not publish fee-related or other regulated claims without the firm\'s express review and approval.' },
+  { question: 'Can we call ourselves experts?', answer: 'Professional descriptions and specialisation claims must be checked by the firm against applicable publicity requirements. Digital Hero recommends using specific and verifiable descriptions rather than unsupported labels.' },
+  { question: 'Does an enquiry form create a solicitor-client relationship?', answer: 'A form submission does not need to imply that the firm has accepted the matter. The website can include an appropriate notice explaining the purpose and limitations of the enquiry form.' },
+  { question: 'Can we update lawyer profiles later?', answer: 'Yes. Two qualifying minor content edits are included each month under the managed service.' },
+  { question: 'Will you guarantee enquiries or Google rankings?', answer: 'No. The website is built to improve clarity, professional presentation and accessibility. The package does not guarantee a particular number of enquiries, clients or search-engine position.' },
+  { question: 'Is client information collected securely?', answer: 'The website will use SSL encryption and appropriate privacy notices. The form should only request information necessary for the initial enquiry.' },
+];
+---
+
+<Layout
+  title="Law Firm Websites Malaysia – Digital Hero | RM2,000 Managed Website"
+  description="Digital Hero builds and manages professional Malaysian law firm websites. Present your practice areas, lawyers and enquiry process with clarity. RM2,000 setup fee."
+>
+  <Nav client:load currentPath="/law-firm" />
+
+  <!-- ══════════════════════════════════════════════════
+       HERO
+  ══════════════════════════════════════════════════ -->
+  <section class="relative bg-dh-navy min-h-[85vh] flex items-center overflow-hidden">
+    <div class="absolute inset-0 hero-dots pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-dh-navy to-transparent pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-20 grid lg:grid-cols-2 gap-12 items-center w-full">
+      <!-- Left -->
+      <div>
+        <div class="hero-badge gsap-reveal inline-flex items-center gap-2 bg-white/10 border border-white/15 text-white/75 text-sm px-4 py-2 rounded-full mb-6">
+          <span class="w-2 h-2 bg-blue-400 rounded-full animate-pulse-slow"></span>
+          Professional Websites for Malaysian Law Firms
+        </div>
+        <h1 class="gsap-reveal font-heading font-extrabold text-white text-4xl sm:text-5xl lg:text-[3.2rem] leading-[1.15] mb-6">
+          Before a Prospective Client Contacts Your Firm, They Need to Know Whether You Handle Their Matter.
+        </h1>
+        <p class="gsap-reveal text-white/65 text-lg leading-relaxed mb-8 max-w-xl">
+          Digital Hero builds and manages professional law-firm websites that present your practice areas, lawyers, background and enquiry process with clarity. You provide the professional information. We structure, write, design, host and manage the website.
+        </p>
+        <div class="gsap-reveal flex flex-wrap gap-4 mb-9">
+          <a href={WA_LAW} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 bg-dh-blue text-white font-semibold px-6 py-3.5 rounded-xl hover:bg-dh-blue-l transition-colors shadow-lg shadow-blue-900/30 text-sm cursor-pointer">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Discuss My Law Firm on WhatsApp
+          </a>
+          <a href="#pricing" class="inline-flex items-center gap-2 border border-white/20 text-white/80 font-medium px-6 py-3.5 rounded-xl hover:bg-white/10 transition-colors text-sm">
+            See the Package →
+          </a>
+        </div>
+        <ul class="gsap-reveal flex flex-wrap gap-x-5 gap-y-2 text-sm text-white/50">
+          {['5 professionally designed pages','First draft in 7 days','Complete in 2 weeks','RM1,000 refundable deposit'].map((t) => (
+            <li class="flex items-center gap-1.5">
+              <svg width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" class="text-dh-blue-xl" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7"/></svg>
+              {t}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <!-- Right: law image -->
+      <div class="gsap-reveal hidden lg:block relative">
+        <div class="rounded-3xl overflow-hidden shadow-2xl shadow-black/40 border border-white/10">
+          <img
+            src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=800&q=80"
+            alt="Professional law office with books and gavel"
+            class="w-full h-[420px] object-cover"
+            loading="eager"
+            width="800" height="420"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-dh-navy/60 to-transparent rounded-3xl"></div>
+        </div>
+        <div class="absolute -bottom-4 -left-5 bg-white rounded-2xl shadow-xl px-5 py-4 border border-dh-border">
+          <div class="text-2xl font-heading font-extrabold text-dh-navy tabular">RM2K</div>
+          <div class="text-xs text-dh-muted font-medium mt-0.5">Complete website setup</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       PROBLEM
+  ══════════════════════════════════════════════════ -->
+  <section class="py-20 px-4 bg-dh-navy-800">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center gsap-reveal mb-10">
+        <span class="text-dh-blue-xl text-sm font-semibold uppercase tracking-widest">The Reality</span>
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-white mt-3 mb-4 leading-snug">
+          A Professional Reputation Should Not Be Hidden Behind an Outdated Website
+        </h2>
+        <p class="text-white/50 text-lg max-w-2xl mx-auto">
+          Your firm may have years of practical experience and be well known among existing clients. But a person discovering the firm online does not yet know that history. They may only see:
+        </p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-10">
+        {[
+          'An incomplete Google profile',
+          'An old or broken website',
+          'Practice areas listed without explanation',
+          'Outdated lawyer information',
+          'No clear enquiry process',
+          'A website that is hard to use on mobile',
+        ].map((item) => (
+          <div class="gsap-reveal bg-white/5 border border-white/10 rounded-xl px-5 py-4 text-white/65 text-sm flex items-start gap-2">
+            <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" class="text-red-400 flex-shrink-0 mt-0.5" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            {item}
+          </div>
+        ))}
+      </div>
+      <p class="text-center text-white/50 text-base gsap-reveal">That digital first impression may not reflect the actual standard of your practice.</p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       IMAGE ROW: Law firm visuals
+  ══════════════════════════════════════════════════ -->
+  <section class="py-14 px-4 bg-dh-bg">
+    <div class="max-w-7xl mx-auto">
+      <p class="text-center text-dh-muted text-sm font-medium uppercase tracking-widest mb-6 gsap-reveal">What a Professional Law Firm Website Presents</p>
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+        {[
+          { src: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=500&q=80', alt: 'Professional lawyer at office desk' },
+          { src: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=500&q=80', alt: 'Legal documents and contracts' },
+          { src: 'https://images.unsplash.com/photo-1521791055366-0d553872952f?auto=format&fit=crop&w=500&q=80', alt: 'Confident professional attorney' },
+        ].map((img) => (
+          <div class="gsap-reveal rounded-2xl overflow-hidden aspect-[4/3] shadow-sm border border-dh-border">
+            <img src={img.src} alt={img.alt} class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy" width="500" height="375"/>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       PROSPECTIVE CLIENT QUESTIONS
+  ══════════════════════════════════════════════════ -->
+  <section class="py-20 px-4 bg-white">
+    <div class="max-w-5xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+      <div class="gsap-reveal">
+        <span class="text-dh-blue text-sm font-semibold uppercase tracking-widest">What Clients Ask</span>
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-dh-navy mt-3 mb-5 leading-snug">
+          A Prospective Client Usually Arrives With a Question
+        </h2>
+        <p class="text-dh-muted text-[16px] leading-relaxed mb-6">
+          A strong law-firm website does not need exaggerated promises. It needs organised, factual and professional information that helps an appropriate prospective client recognise the firm handles their area of law and take the next step.
+        </p>
+        <ul class="space-y-3">
+          {[
+            'Can this firm assist with my type of matter?',
+            'Who are the lawyers and what is their experience?',
+            'Where is the firm located?',
+            'How do I make an enquiry?',
+            'What information should I prepare?',
+            'What happens after I contact the firm?',
+          ].map((q) => (
+            <li class="flex items-start gap-2.5 text-dh-muted text-sm">
+              <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" class="text-dh-blue flex-shrink-0 mt-0.5" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7"/></svg>
+              {q}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="gsap-reveal relative">
+        <div class="rounded-3xl overflow-hidden shadow-xl border border-dh-border">
+          <img
+            src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=750&q=80"
+            alt="Professional lawyer ready to assist clients"
+            class="w-full h-[400px] object-cover"
+            loading="lazy"
+            width="750" height="400"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       WEBSITE STRUCTURE
+  ══════════════════════════════════════════════════ -->
+  <section class="py-20 px-4 bg-dh-bg">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-12 gsap-reveal">
+        <span class="text-dh-blue text-sm font-semibold uppercase tracking-widest">Recommended Structure</span>
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-dh-navy mt-3">
+          Five Pages Built Around the Firm's Professional Information
+        </h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {[
+          { num: '1', title: 'Home', body: 'A clear introduction to the firm, principal areas of practice, location and enquiry route.' },
+          { num: '2', title: 'About the Firm and Lawyers', body: 'The firm\'s background, lawyer profiles, qualifications, admissions and relevant professional information.' },
+          { num: '3', title: 'Practice Areas', body: 'An organised explanation of the types of matters the firm handles — written for people, not just lawyers.' },
+          { num: '4', title: 'Client Information and FAQs', body: 'Information about making an enquiry, arranging an appointment, preparing documents and understanding the process.' },
+          { num: '5', title: 'Contact and Enquiry', body: 'Office details, Google Maps, telephone, WhatsApp click-to-chat and a structured enquiry form.' },
+          { num: '+', title: 'Additional Pages', body: 'Individual practice-area pages may be included within the five-page allowance or added for RM400 each.' },
+        ].map((card) => (
+          <div class="gsap-reveal bg-white rounded-2xl border border-dh-border p-6 hover:border-dh-blue hover:shadow-md transition-all duration-200">
+            <div class="w-8 h-8 rounded-lg bg-dh-blue/10 flex items-center justify-center mb-3">
+              <span class="font-heading font-extrabold text-dh-blue text-sm">{card.num}</span>
+            </div>
+            <h3 class="font-heading font-bold text-dh-navy text-base mb-2">{card.title}</h3>
+            <p class="text-dh-muted text-sm leading-relaxed">{card.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       POSITIONING: NO EMPTY SUPERLATIVES
+  ══════════════════════════════════════════════════ -->
+  <section class="py-20 px-4 bg-dh-navy-800">
+    <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-8 items-start">
+      <div class="gsap-reveal">
+        <span class="text-dh-blue-xl text-sm font-semibold uppercase tracking-widest">Our Approach</span>
+        <h2 class="font-heading text-2xl sm:text-3xl font-bold text-white mt-3 mb-5">
+          Professional Authority Without Empty Superlatives
+        </h2>
+        <p class="text-white/55 text-[16px] leading-relaxed mb-5">A law-firm website should not rely on claims that do not create meaningful credibility:</p>
+        <div class="space-y-2">
+          {['"We are the best."','"We always win."','"We guarantee results."','"We are experts in everything."'].map((q) => (
+            <div class="bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-white/50 text-sm flex items-center gap-2">
+              <svg width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" class="text-red-400 flex-shrink-0" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+              {q}
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="gsap-reveal">
+        <h3 class="font-heading font-bold text-white text-base mb-5 mt-8 md:mt-10">A stronger website shows:</h3>
+        <div class="space-y-2">
+          {[
+            'Who the firm is',
+            'Which areas it practises in',
+            'The lawyers\' genuine experience',
+            'The types of matters handled',
+            'Where the firm operates',
+            'How a prospective client can enquire',
+            'What information the firm needs initially',
+          ].map((item) => (
+            <div class="bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-white/65 text-sm flex items-center gap-2">
+              <svg width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" class="text-green-400 flex-shrink-0" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7"/></svg>
+              {item}
+            </div>
+          ))}
+        </div>
+        <p class="text-white/40 text-xs mt-4">Specific information carries more weight than inflated adjectives.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       FEATURES
+  ══════════════════════════════════════════════════ -->
+  <section class="py-20 px-4 bg-white">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-12 gsap-reveal">
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-dh-navy">What Your Law Firm Website Includes</h2>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+        {[
+          'Five professionally designed pages',
+          'Mobile-responsive layout',
+          'Website copy preparation',
+          'Practice-area structure',
+          'Lawyer profile presentation',
+          'WhatsApp click-to-chat',
+          'Contact and enquiry form',
+          'Google Maps integration',
+          'Basic on-page SEO',
+          'Google Search Console connection',
+          'Domain setup and renewal',
+          'SSL certification',
+          'One professional email account',
+          'Privacy and utility pages',
+          'Three revision rounds',
+          'Ongoing technical management',
+        ].map((item) => (
+          <div class="gsap-reveal flex items-start gap-2.5 py-3 px-4 bg-dh-bg rounded-xl border border-dh-border text-sm text-dh-muted">
+            <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" class="text-dh-blue flex-shrink-0 mt-0.5" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7"/></svg>
+            {item}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       ENQUIRY FORM SECTION
+  ══════════════════════════════════════════════════ -->
+  <section class="py-20 px-4 bg-dh-bg">
+    <div class="max-w-5xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+      <div class="gsap-reveal">
+        <span class="text-dh-blue text-sm font-semibold uppercase tracking-widest">Enquiry Design</span>
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-dh-navy mt-3 mb-5 leading-snug">
+          Make the First Enquiry More Useful
+        </h2>
+        <p class="text-dh-muted text-[16px] leading-relaxed mb-6">
+          A general "Contact Us" form often produces incomplete messages. Your law-firm enquiry form can request useful introductory information such as:
+        </p>
+        <ul class="space-y-2.5 mb-6">
+          {['Name','Telephone number','Email address','General type of matter','Preferred contact method','A short summary of the enquiry'].map((f) => (
+            <li class="flex items-center gap-2.5 text-dh-muted text-sm">
+              <div class="w-5 h-5 rounded bg-dh-blue/10 flex items-center justify-center flex-shrink-0">
+                <svg width="10" height="10" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" class="text-dh-blue" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              {f}
+            </li>
+          ))}
+        </ul>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-5 text-sm text-dh-muted">
+          The form should avoid requesting highly sensitive documents before the firm has reviewed the initial enquiry. A suitable notice can explain that submitting the form does not create a solicitor-client relationship.
+        </div>
+      </div>
+      <div class="gsap-reveal relative">
+        <div class="rounded-3xl overflow-hidden shadow-xl border border-dh-border">
+          <img
+            src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=750&q=80"
+            alt="Professional legal documents and contract papers"
+            class="w-full h-[400px] object-cover"
+            loading="lazy"
+            width="750" height="400"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       PROCESS
+  ══════════════════════════════════════════════════ -->
+  <section class="py-20 px-4 bg-white">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-12 gsap-reveal">
+        <span class="text-dh-blue text-sm font-semibold uppercase tracking-widest">The Process</span>
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-dh-navy mt-3">
+          From Firm Information to Live Website
+        </h2>
+      </div>
+      <div class="space-y-5">
+        {[
+          { step: '01', title: 'Complete the Firm Questionnaire', body: 'Provide the firm background, approved practice areas, lawyer details, location and available photographs.' },
+          { step: '02', title: 'We Structure the Website', body: 'Digital Hero prepares the proposed pages, messages and enquiry journey.' },
+          { step: '03', title: 'Review the Homepage Draft', body: 'Receive the homepage visual direction within seven days. One reasonable revision is included during this stage.' },
+          { step: '04', title: 'Approve the Complete Website', body: 'After approval, we build the remaining pages and provide two further revision rounds.' },
+          { step: '05', title: 'Launch and Ongoing Management', body: 'The complete website is normally ready within two weeks. Digital Hero then continues managing the website.' },
+        ].map((item, idx) => (
+          <div class="gsap-reveal process-step flex gap-6 items-start group">
+            <div class="flex-shrink-0 flex flex-col items-center">
+              <div class="w-12 h-12 rounded-xl bg-dh-bg border-2 border-dh-border group-hover:border-dh-blue group-hover:bg-dh-blue transition-all duration-300 flex items-center justify-center">
+                <span class="font-heading font-extrabold text-dh-navy group-hover:text-white text-sm tabular transition-colors">{item.step}</span>
+              </div>
+              {idx < 4 && <div class="w-0.5 h-8 bg-dh-border mt-2"></div>}
+            </div>
+            <div class="pt-2">
+              <h3 class="font-heading font-bold text-dh-navy text-base mb-1 group-hover:text-dh-blue transition-colors">{item.title}</h3>
+              <p class="text-dh-muted text-sm leading-relaxed">{item.body}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       GUARANTEE
+  ══════════════════════════════════════════════════ -->
+  <section class="py-16 px-4 bg-dh-bg">
+    <div class="max-w-4xl mx-auto gsap-reveal">
+      <div class="bg-gradient-to-br from-dh-navy to-dh-navy-800 rounded-3xl p-10 sm:p-12 text-center relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-40 h-40 bg-dh-blue/10 rounded-full -mr-10 -mt-10 pointer-events-none"></div>
+        <div class="relative z-10">
+          <div class="inline-flex items-center gap-2 bg-green-500/20 border border-green-500/30 text-green-400 text-sm font-semibold px-4 py-2 rounded-full mb-6">
+            RM1,000 Refundable Draft Guarantee
+          </div>
+          <h2 class="font-heading text-2xl sm:text-3xl font-bold text-white mb-4">
+            See Your Proposed Homepage Direction Before Paying the Full Fee
+          </h2>
+          <p class="text-white/60 text-base leading-relaxed mb-7 max-w-xl mx-auto">
+            Begin with a RM1,000 refundable homepage draft deposit. Within seven days, Digital Hero presents the initial visual direction for the firm's homepage. If the direction is not suitable, decline it before approval — your complete RM1,000 is refunded within seven working days.
+          </p>
+          <div class="flex flex-wrap justify-center gap-4">
+            <a href={WA_LAW} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-white text-dh-navy font-bold px-6 py-3.5 rounded-xl hover:bg-dh-bg transition-colors text-sm cursor-pointer">Ask About the Guarantee</a>
+            <a href={WA_DRAFT} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-white/25 text-white font-semibold px-6 py-3.5 rounded-xl hover:bg-white/10 transition-colors text-sm cursor-pointer">Start My Firm's Homepage Draft</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       PRICING
+  ══════════════════════════════════════════════════ -->
+  <section id="pricing" class="py-20 px-4 bg-white">
+    <div class="max-w-3xl mx-auto text-center gsap-reveal">
+      <span class="text-dh-blue text-sm font-semibold uppercase tracking-widest">Pricing</span>
+      <h2 class="font-heading text-3xl sm:text-4xl font-bold text-dh-navy mt-3 mb-4">Law Firm Managed Website</h2>
+      <div class="bg-dh-bg rounded-3xl border border-dh-border p-10 mt-8">
+        <div class="flex items-end justify-center gap-3 mb-1">
+          <span class="font-heading text-5xl font-extrabold text-dh-navy tabular">RM2,000</span>
+          <span class="text-dh-muted text-base pb-1.5">one-time setup</span>
+        </div>
+        <p class="text-dh-muted mb-6">+ RM100 per month — managed hosting, SSL, security, 2 edits/month, email</p>
+        <p class="text-xs text-dh-muted mb-3">Prices exclude SST where applicable. Annual billing of RM1,200 recommended.</p>
+        <p class="text-xs text-dh-muted mb-8 max-w-md mx-auto">Designed for sole proprietors and small to established Malaysian firms that need a professional informational website. Large, multi-office or high-page-count projects are quoted separately.</p>
+        <div class="flex flex-wrap justify-center gap-4">
+          <a href={WA_LAW} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-dh-blue text-white font-semibold px-6 py-3 rounded-xl hover:bg-dh-blue-l transition-colors text-sm cursor-pointer">Discuss My Law Firm</a>
+          <a href={WA_DRAFT} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-dh-navy text-dh-navy font-semibold px-6 py-3 rounded-xl hover:bg-dh-navy hover:text-white transition-colors text-sm cursor-pointer">Start My Homepage Draft</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       FAQ
+  ══════════════════════════════════════════════════ -->
+  <section class="py-20 px-4 bg-dh-bg">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-12 gsap-reveal">
+        <span class="text-dh-blue text-sm font-semibold uppercase tracking-widest">Questions</span>
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-dh-navy mt-3">Law Firm Website Questions</h2>
+      </div>
+      <div class="gsap-reveal">
+        <FAQAccordion items={faqs} client:load />
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       FINAL CTA
+  ══════════════════════════════════════════════════ -->
+  <section class="py-20 px-4 bg-dh-navy relative overflow-hidden">
+    <div class="absolute inset-0 hero-dots opacity-50 pointer-events-none"></div>
+    <div class="relative z-10 max-w-2xl mx-auto text-center gsap-reveal">
+      <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-white mb-5 leading-tight">
+        Let Your Website Reflect the Professional Standard of Your Firm
+      </h2>
+      <p class="text-white/55 text-lg mb-8">Tell us about your practice areas, current website and what you would like prospective clients to understand. Begin with a straightforward WhatsApp conversation.</p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href={WA_LAW} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 bg-dh-blue text-white font-bold px-7 py-4 rounded-xl hover:bg-dh-blue-l transition-colors text-base cursor-pointer">
+          Discuss My Law Firm
+        </a>
+        <a href={WA_DRAFT} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-white/25 text-white font-semibold px-7 py-4 rounded-xl hover:bg-white/10 transition-colors text-base cursor-pointer">
+          Start My Homepage Draft
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-dh-navy-800 border-t border-white/5 py-10 px-4 text-center">
+    <a href="/" class="inline-flex items-center gap-2.5 mb-4">
+      <div class="w-7 h-7 bg-white rounded-lg flex items-center justify-center"><span class="text-dh-navy font-heading font-bold text-xs">DH</span></div>
+      <span class="font-heading font-bold text-white">Digital Hero</span>
+    </a>
+    <p class="text-white/30 text-xs">© 2025 Digital Hero Flow Solutions. All rights reserved.</p>
+  </footer>
+
+  <script>
+    import gsap from 'gsap';
+    import { ScrollTrigger } from 'gsap/ScrollTrigger';
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.set('.gsap-reveal', { autoAlpha: 0, y: 34 });
+
+    // Hero
+    gsap.timeline({ delay: 0.1 })
+      .fromTo('.hero-badge', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: 'power2.out' })
+      .fromTo('.hero-badge ~ *', { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.65, stagger: 0.1, ease: 'power2.out' }, '-=0.2');
+
+    // Scroll reveals
+    gsap.utils.toArray<HTMLElement>('.gsap-reveal').forEach((el) => {
+      gsap.fromTo(el,
+        { autoAlpha: 0, y: 34 },
+        { autoAlpha: 1, y: 0, duration: 0.72, ease: 'power2.out',
+          scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' }
+        }
+      );
+    });
+  </script>
+</Layout>
